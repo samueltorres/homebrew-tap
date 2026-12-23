@@ -1,26 +1,26 @@
 class BloodyK8s < Formula
   desc "Fast, native Kubernetes TUI written in Blood with incident diagnostics, triage, and GitOps control"
   homepage "https://github.com/samueltorres/bloody-k8s"
-  version "0.1.1"
+  version "0.2.0"
   license "MIT"
 
   uses_from_macos "curl"
 
   on_macos do
     on_arm do
-      url "https://github.com/samueltorres/bloody-k8s/releases/download/v0.1.1/bloody-k8s-v0.1.1-darwin-arm64.tar.gz"
-      sha256 "1437d5a7501a174e756a325976173a6f073cee197706c2f05a61795570c35046"
+      url "https://github.com/samueltorres/bloody-k8s/releases/download/v0.2.0/bloody-k8s-v0.2.0-darwin-arm64.tar.gz"
+      sha256 "8522c0d416eba690aa6bcd1a7c119a6cf2edffb2ab7f2243e0a80f65e71135a5"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/samueltorres/bloody-k8s/releases/download/v0.1.1/bloody-k8s-v0.1.1-linux-x86_64.tar.gz"
-      sha256 "96dc14dddb5d2f53278902947099622d4b34a8f8f04804f835b44fd3d7f01ddb"
+      url "https://github.com/samueltorres/bloody-k8s/releases/download/v0.2.0/bloody-k8s-v0.2.0-linux-x86_64.tar.gz"
+      sha256 "34ed68761b8663500e4d5b392605b97d26993e7958e94f5306dbd59ad63eec0b"
     end
     on_arm do
-      url "https://github.com/samueltorres/bloody-k8s/releases/download/v0.1.1/bloody-k8s-v0.1.1-linux-arm64.tar.gz"
-      sha256 "5cc039c88c92f83fab5dbbe790b8bb6351abf2baa9c2477f857b8c1e5dbf833c"
+      url "https://github.com/samueltorres/bloody-k8s/releases/download/v0.2.0/bloody-k8s-v0.2.0-linux-arm64.tar.gz"
+      sha256 "915fbed8ae9c9c0ad7c1c7ae07e6bf5db51203de5d9ea049a5f40a7ebd63f4e6"
     end
   end
 
@@ -30,6 +30,6 @@ class BloodyK8s < Formula
   end
 
   test do
-    assert_match "bloody-k8s", shell_output("#{bin}/bloody-k8s --help")
+    assert_match "bloody-k8s 0.2.0", shell_output("#{bin}/bloody-k8s --version")
   end
 end
